@@ -1,0 +1,113 @@
+:root {
+  --portfolio-paper: #fafaf8;
+  --portfolio-ink: #202622;
+  --portfolio-muted: #4e5b54;
+  --portfolio-accent: #236554;
+  --portfolio-border: #dce2dd;
+  --portfolio-surface: #ffffff;
+  --portfolio-dark-paper: #171c19;
+  --portfolio-dark-ink: #edf2ee;
+  --portfolio-dark-muted: #b5c2b9;
+  --portfolio-dark-accent: #91d2bb;
+  --portfolio-dark-border: #39473e;
+  --portfolio-dark-surface: #202823;
+  --portfolio-gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+body.quarto-dark {
+  --portfolio-paper: var(--portfolio-dark-paper);
+  --portfolio-ink: var(--portfolio-dark-ink);
+  --portfolio-muted: var(--portfolio-dark-muted);
+  --portfolio-accent: var(--portfolio-dark-accent);
+  --portfolio-border: var(--portfolio-dark-border);
+  --portfolio-surface: var(--portfolio-dark-surface);
+}
+
+body {
+  --bs-body-bg: var(--portfolio-paper);
+  --bs-body-color: var(--portfolio-ink);
+  --bs-link-color: var(--portfolio-accent);
+  --bs-link-hover-color: var(--portfolio-ink);
+  --bs-border-color: var(--portfolio-border);
+  --bs-body-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-line-height: 1.65;
+  background: var(--portfolio-paper);
+  color: var(--portfolio-ink);
+}
+
+#quarto-header .navbar {
+  --bs-navbar-color: var(--portfolio-muted);
+  --bs-navbar-hover-color: var(--portfolio-accent);
+  --bs-navbar-active-color: var(--portfolio-accent);
+  --bs-navbar-toggler-border-color: var(--portfolio-border);
+  padding-block: 0.85rem;
+  background: var(--portfolio-surface);
+  border-bottom: 1px solid var(--portfolio-border);
+}
+
+#quarto-header .navbar-container {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--portfolio-gutter);
+}
+
+#quarto-header .navbar-nav {
+  gap: 0.25rem clamp(0.5rem, 2vw, 1.75rem);
+}
+
+#quarto-header .nav-link {
+  font-size: 0.925rem;
+  font-weight: 550;
+}
+
+#quarto-header .nav-link.active {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.4em;
+}
+
+#quarto-header .quarto-color-scheme-toggle {
+  color: var(--portfolio-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 4px;
+}
+
+main.content {
+  padding-block: clamp(2rem, 7vw, 5.5rem);
+}
+
+main.content :is(h1, h2, h3) {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+main.content h1 {
+  font-size: clamp(2.25rem, 6vw, 4rem);
+}
+
+main.content :is(img, iframe, .html-widget) {
+  max-width: 100%;
+}
+
+.quarto-listing .card {
+  --bs-card-bg: var(--portfolio-surface);
+  --bs-card-color: var(--portfolio-ink);
+  --bs-card-border-color: var(--portfolio-border);
+  --bs-card-border-radius: 0.875rem;
+  --bs-card-inner-border-radius: calc(0.875rem - 1px);
+  --bs-card-spacer-x: 1.25rem;
+  --bs-card-spacer-y: 1.25rem;
+}
+
+.quarto-listing .card:hover,
+.quarto-listing .card:focus-within {
+  --bs-card-border-color: var(--portfolio-accent);
+}
+
+.quarto-listing .card img {
+  object-fit: cover;
+}
