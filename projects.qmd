@@ -1,8 +1,30 @@
 ---
-title: Projects
+pagetitle: Projects
+page-layout: custom
+anchor-sections: false
 listing:
-  contents: "projects/**/*.qmd"
-  type: grid
-  grid-columns: 3
-  page-size: 12
+  - id: gis-projects
+    contents: "projects/**/*.qmd"
+    include:
+      categories: GIS
+    template: project-listing.ejs
+  - id: modelling-projects
+    contents: "projects/**/*.qmd"
+    include:
+      categories: Modelling
+    template: project-listing.ejs
 ---
+
+:::: {.portfolio-projects role="main"}
+
+## GIS
+
+::: {#gis-projects}
+:::
+
+## Modelling
+
+::: {#modelling-projects}
+:::
+
+::::

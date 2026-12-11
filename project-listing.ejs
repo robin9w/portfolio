@@ -1,0 +1,22 @@
+```{=html}
+<div class="catalogue-grid">
+<% for (const item of items) { %>
+  <article>
+    <a href="<%- item.path %>">
+      <span class="project-image">
+        <% if (item.image) { %>
+        <img src="<%- item.image %>" alt="<%- item['image-alt'] || '' %>" loading="lazy">
+        <% } %>
+      </span>
+      <h3><%= item.title %></h3>
+    </a>
+    <% if (item.description) { %>
+    <div class="project-description"><%= item.description %></div>
+    <% } %>
+  </article>
+<% } %>
+<% if (!items.length) { for (let i = 0; i < 3; i++) { %>
+  <span class="project-image" aria-hidden="true"></span>
+<% } } %>
+</div>
+```

@@ -273,3 +273,92 @@ main:has(.portfolio-home) {
     transform: none;
   }
 }
+
+.portfolio-projects {
+  --catalogue-columns: 3;
+  --thumbnail-ratio: 5 / 4;
+  --description-size: 0.9375rem;
+  margin-inline: var(--outer-margin);
+  padding-block: var(--page-padding) var(--section-space);
+}
+
+.portfolio-projects section + section {
+  margin-top: var(--section-space);
+}
+
+.portfolio-projects h2,
+.portfolio-projects h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-projects h2 {
+  font-size: var(--home-heading-size);
+  margin-bottom: var(--project-space);
+}
+
+.portfolio-projects .catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--catalogue-columns), minmax(0, var(--column-width)));
+  gap: var(--project-space) calc(2 * var(--column-inset));
+}
+
+.portfolio-projects article a {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.portfolio-projects .project-image {
+  display: block;
+  aspect-ratio: var(--thumbnail-ratio);
+  background: var(--placeholder);
+  box-shadow: var(--shadow);
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.portfolio-projects .project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio-projects :is(.project-image:hover, a:focus-visible .project-image) {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.portfolio-projects h3 {
+  margin-top: var(--content-space);
+  font-size: var(--project-heading-size);
+}
+
+.portfolio-projects .project-description {
+  margin-top: calc(var(--content-space) / 2);
+  color: var(--muted);
+  font-size: var(--description-size);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 68rem) {
+  .portfolio-projects {
+    --catalogue-columns: 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  .portfolio-projects {
+    --catalogue-columns: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-projects .project-image {
+    transition: none;
+    transform: none !important;
+  }
+}
