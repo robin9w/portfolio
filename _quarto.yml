@@ -7,7 +7,8 @@ project:
 website:
   navbar:
     title: false
-    left:
+    background: white
+    right:
       - href: index.qmd
         text: Home
       - href: projects.qmd
@@ -17,9 +18,7 @@ website:
 
 format:
   html:
-    theme:
-      light: cosmo
-      dark: darkly
+    theme: cosmo
     css: styles.css
     title-block-style: none
     html-math-method: mathjax
