@@ -1,0 +1,7 @@
+---
+title: "orthoParcel"
+description: ""
+categories: [GIS]
+image: thumbnail.png
+image-alt: ""
+---

@@ -3,6 +3,9 @@ project:
   output-dir: _site
   resources:
     - assets/
+    - "projects/*/thumbnail.png"
+    - "projects/*/figures/**"
+    - "projects/*/documents/**"
 
 website:
   navbar:

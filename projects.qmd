@@ -4,12 +4,12 @@ page-layout: custom
 anchor-sections: false
 listing:
   - id: gis-projects
-    contents: "projects/**/*.qmd"
+    contents: "projects/*/index.qmd"
     include:
       categories: GIS
     template: project-listing.ejs
   - id: modelling-projects
-    contents: "projects/**/*.qmd"
+    contents: "projects/*/index.qmd"
     include:
       categories: Modelling
     template: project-listing.ejs
