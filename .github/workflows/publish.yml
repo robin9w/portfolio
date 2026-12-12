@@ -14,18 +14,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: quarto-dev/quarto-actions/setup@v2
-      - run: quarto render
+      - name: Stage public files
+        run: |
+          mkdir public
+          git ls-files -z -- index.html projects.html cv.html styles.css search.js assets/ \
+            ':(glob)projects/*/index.html' ':(glob)projects/*/thumbnail.png' \
+            ':(glob)projects/*/figures/**' ':(glob)projects/*/documents/**' \
+            ':(exclude,glob)**/.gitkeep' | xargs -0 cp --parents -t public/
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: public
 
   deploy:
-    needs: build
+    needs: package
     runs-on: ubuntu-latest
     permissions:
       pages: write

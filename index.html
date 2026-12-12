@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="search.js" defer></script>
+</head>
+<body>
+  <header>
+    <details>
+      <summary aria-label="Toggle navigation"></summary>
+    </details>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="cv.html">CV</a>
+    </nav>
+    <button class="search-toggle" popovertarget="search" aria-label="Search"></button>
+    <search id="search" popover>
+      <input type="search" aria-label="Search" autofocus>
+      <button popovertarget="search" popovertargetaction="hide">Cancel</button>
+      <a href="index.html#about" hidden>About</a>
+      <span hidden>No results</span>
+    </search>
+  </header>
+  <main class="portfolio-home">
+    <section class="home-identity" id="robin-weiland">
+      <div class="home-portrait"></div>
+      <h1>Robin Weiland</h1>
+      <div class="home-qualifications"></div>
+      <div class="home-titles"></div>
+      <div class="home-contacts">
+        <span><img src="assets/images/email.svg" alt="Email"></span>
+        <a href="https://github.com/robin9w/portfolio.git"><img src="assets/images/github.svg" alt="GitHub"></a>
+        <span><img src="assets/images/linkedin.svg" alt="LinkedIn"></span>
+      </div>
+    </section>
+    <section class="home-about" id="about">
+      <h2>About</h2>
+      <div class="home-about-copy"></div>
+    </section>
+    <div class="home-projects">
+      <section class="home-project" id="gis">
+        <a class="project-image" href="projects.html">GIS</a>
+        <h3>GIS</h3>
+        <div class="project-caption"></div>
+      </section>
+      <section class="home-project" id="modelling">
+        <a class="project-image" href="projects.html">Modelling</a>
+        <h3>Modelling</h3>
+        <div class="project-caption"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

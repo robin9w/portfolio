@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="search.js" defer></script>
+</head>
+<body>
+  <header>
+    <details>
+      <summary aria-label="Toggle navigation"></summary>
+    </details>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="cv.html">CV</a>
+    </nav>
+    <button class="search-toggle" popovertarget="search" aria-label="Search"></button>
+    <search id="search" popover>
+      <input type="search" aria-label="Search" autofocus>
+      <button popovertarget="search" popovertargetaction="hide">Cancel</button>
+      <a href="index.html#about" hidden>About</a>
+      <span hidden>No results</span>
+    </search>
+  </header>
+  <main class="portfolio-projects" id="listing-catalogue">
+    <article>
+      <a href="projects/young-stand-growth/index.html">
+        <img class="project-image" src="projects/young-stand-growth/thumbnail.png" alt="">
+        <h2>Young Stand Growth at Malcolm Knapp Research Forest</h2>
+      </a>
+      <p class="project-description"></p>
+    </article>
+    <article>
+      <a href="projects/orthoparcel/index.html">
+        <img class="project-image" src="projects/orthoparcel/thumbnail.png" alt="">
+        <h2>orthoParcel</h2>
+      </a>
+      <p class="project-description"></p>
+    </article>
+  </main>
+</body>
+</html>

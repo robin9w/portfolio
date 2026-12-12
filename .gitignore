@@ -1,7 +1,4 @@
-/.quarto/
-/_site/
-.quarto_ipynb
-*.quarto_ipynb
+/public/
 .Rproj.user/
 .Rhistory
 .RData
@@ -32,5 +29,3 @@ secrets.*
 *.key
 *.p12
 *.pfx
-
-**/*.quarto_ipynb
