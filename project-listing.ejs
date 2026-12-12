@@ -8,15 +8,12 @@
         <img src="<%- item.image %>" alt="<%- item['image-alt'] || '' %>" loading="lazy">
         <% } %>
       </span>
-      <h3><%= item.title %></h3>
+      <h2><%= item.title %></h2>
     </a>
     <% if (item.description) { %>
     <div class="project-description"><%= item.description %></div>
     <% } %>
   </article>
 <% } %>
-<% if (!items.length) { for (let i = 0; i < 3; i++) { %>
-  <span class="project-image" aria-hidden="true"></span>
-<% } } %>
 </div>
 ```

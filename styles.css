@@ -9,7 +9,7 @@
   --body-leading: 1.65;
   --home-heading-size: clamp(2.75rem, 4.1vw, 4.25rem);
   --project-heading-size: clamp(1.5rem, 2vw, 2.125rem);
-  --outer-margin: 12.5%;
+  --outer-margin: 15%;
   --compact-margin: 7%;
   --column-width: 1fr;
   --column-inset: clamp(0.75rem, 1.6vw, 2rem);
@@ -25,6 +25,41 @@
   --shadow-hover-opacity: 0.18;
   --shadow: 0 0.85rem 1.65rem -0.8rem rgb(17 17 17 / var(--shadow-opacity));
   --shadow-hover: 0 1.1rem 1.9rem -0.75rem rgb(17 17 17 / var(--shadow-hover-opacity));
+}
+
+@media (width > 68rem) {
+  :root {
+    --body-size: 0.94rem;
+    --home-heading-size: clamp(2.56rem, 3.83vw, 3.97rem);
+    --project-heading-size: clamp(1.4rem, 1.87vw, 1.98rem);
+    --column-inset: clamp(0.7rem, 1.49vw, 1.87rem);
+    --section-space: clamp(1.63rem, 3.73vw, 3.73rem);
+    --content-space: 0.7rem;
+    --project-space: clamp(1.17rem, 2.8vh, 1.87rem);
+    --page-padding: clamp(1.17rem, 3.73vh, 2.8rem);
+    --portrait-width: 14.93rem;
+    --project-width: 20.53rem;
+  }
+
+  #quarto-content.page-layout-article > main.content {
+    grid-column: 1 / -1;
+    margin-inline: var(--outer-margin);
+    padding-inline: 0;
+    font-size: var(--body-size);
+  }
+
+  main.content h1.title {
+    font-size: 1.87rem;
+  }
+
+  .portfolio-home .home-projects {
+    grid-template-rows: auto minmax(var(--project-space), 3fr) auto 1fr;
+    row-gap: 0;
+  }
+
+  .portfolio-home .home-project:last-child {
+    grid-row: 3;
+  }
 }
 
 body {
@@ -140,8 +175,6 @@ main:has(.portfolio-home) {
 
 .portfolio-home .home-projects {
   display: grid;
-  align-content: space-between;
-  gap: var(--project-space);
   max-width: calc(var(--project-width) + 2 * var(--column-inset));
 }
 
@@ -282,22 +315,13 @@ main:has(.portfolio-home) {
   padding-block: var(--page-padding) var(--section-space);
 }
 
-.portfolio-projects section + section {
-  margin-top: var(--section-space);
-}
-
-.portfolio-projects h2,
-.portfolio-projects h3 {
-  margin: 0;
+.portfolio-projects h2 {
+  margin: var(--content-space) 0 0;
+  font-size: var(--project-heading-size);
   padding: 0;
   border: 0;
   line-height: 1.05;
   overflow-wrap: anywhere;
-}
-
-.portfolio-projects h2 {
-  font-size: var(--home-heading-size);
-  margin-bottom: var(--project-space);
 }
 
 .portfolio-projects .catalogue-grid {
@@ -332,11 +356,6 @@ main:has(.portfolio-home) {
   transform: translateY(-2px);
 }
 
-.portfolio-projects h3 {
-  margin-top: var(--content-space);
-  font-size: var(--project-heading-size);
-}
-
 .portfolio-projects .project-description {
   margin-top: calc(var(--content-space) / 2);
   color: var(--muted);
@@ -347,6 +366,7 @@ main:has(.portfolio-home) {
 @media (max-width: 68rem) {
   .portfolio-projects {
     --catalogue-columns: 2;
+    margin-inline: var(--compact-margin);
   }
 }
 
