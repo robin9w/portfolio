@@ -301,7 +301,7 @@ body:has(.portfolio-home) header {
 
 @media (width > 68rem) {
   .home-projects {
-    grid-template-rows: auto minmax(var(--project-space), 3fr) auto 1fr;
+    grid-template-rows: auto minmax(var(--project-space), 1fr) auto 1fr;
   }
 
   .home-project:last-child {
